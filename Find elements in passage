@@ -1,0 +1,52 @@
+#include <stdio.h>
+#include <ctype.h>
+int main()
+{
+    FILE *fp;
+    fp = fopen("input.txt","r");
+    if (fp==NULL)
+    {
+        printf("File not found\n");
+        return 1;
+    }
+    char c;
+    int words=0,lines=0,chars=0,inword=0;
+    int alpha=0,vow=0,con=0,digi=0,sp=0;
+    while ((c=fgetc(fp))!=EOF)
+    {
+        chars++;
+        if (c=='\n')
+            lines++;
+        if (isspace(c))
+            inword=0;
+        else if (!inword)
+        {
+            inword=1;
+            words++;
+        }
+        if(isalpha(c))
+        {
+            alpha++;
+            if (c=='a' || c=='e' || c=='i' || c=='o' || c=='u' ||
+                c=='A' || c=='E' || c=='I' || c=='O' || c=='U')
+                vow++;
+            else
+                con++;
+        }
+        else if (isdigit(c))
+            digi++;
+        else
+            sp++;
+    }
+    fclose(fp);
+    printf("Information of the passage:\n");
+    printf("Total characters: %d\n",chars);
+    printf("Total lines: %d\n",lines);
+    printf("Total words: %d\n",words);
+    printf("Total alphabets: %d\n",alpha);
+    printf("Total vowels: %d\n",vow);
+    printf("Total consonants: %d\n",con);
+    printf("Total digits: %d\n",digi);
+    printf("Total special characters: %d\n",sp);
+    return 0;
+}
